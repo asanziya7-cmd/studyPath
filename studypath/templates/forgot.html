@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | StudyPath</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        .icon {
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102,126,234,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🔐</div>
+
+        <h2>Forgot Password?</h2>
+
+        <p class="description">
+            Don't worry! Create a new password for your StudyPath account.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Email or Phone Number</label>
+            <input type="text"
+                   name="email_or_phone"
+                   placeholder="Enter your registered email or phone"
+                   required>
+
+            <label>Verification Code</label>
+            <input type="text"
+                   name="otp"
+                   placeholder="Enter verification code"
+                   required>
+
+            <label>New Password</label>
+            <input type="password"
+                   name="new_password"
+                   placeholder="Create new password"
+                   required>
+
+            <label>Confirm New Password</label>
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm your password"
+                   required>
+
+            <button type="submit">Reset Password</button>
+        </form>
+
+        <div class="back">
+            <a href="{% url 'login' %}">← Back to Login</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

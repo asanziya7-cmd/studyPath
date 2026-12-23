@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyPath - Time Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f6f5fc;
+    color: #29263d;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #6550cf;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #6550cf;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    color: #30265f;
+}
+
+.heading p {
+    color: #858199;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+.timer-card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 30px #6550cf10;
+}
+
+.timer-card h2 {
+    color: #6550cf;
+    font-size: 21px;
+}
+
+.timer {
+    font-size: 65px;
+    font-weight: bold;
+    color: #30265f;
+    margin: 30px 0;
+    letter-spacing: 3px;
+}
+
+.timer-card p {
+    color: #9691a8;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 13px 27px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.start {
+    background: #6550cf;
+    color: white;
+}
+
+.pause {
+    background: #eeeaff;
+    color: #6550cf;
+}
+
+.reset {
+    background: #f2f1f6;
+    color: #555;
+}
+
+.side-card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 8px 30px #6550cf10;
+}
+
+.side-card h3 {
+    color: #30265f;
+    margin-bottom: 22px;
+}
+
+.goal {
+    background: #f3f0ff;
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.goal h2 {
+    color: #6550cf;
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.progress {
+    background: #ddd8f2;
+    height: 9px;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #6550cf;
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.session {
+    background: white;
+    padding: 28px;
+    border-radius: 22px;
+    margin-top: 25px;
+    box-shadow: 0 8px 30px #6550cf10;
+}
+
+.session h3 {
+    color: #30265f;
+    margin-bottom: 18px;
+}
+
+.session-item {
+    background: #faf9ff;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.session-item span {
+    color: #6550cf;
+    font-weight: 600;
+}
+
+@media(max-width: 700px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .timer {
+        font-size: 48px;
+    }
+
+    .heading h1 {
+        font-size: 26px;
+    }
+
+    .timer-card {
+        padding: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">StudyPath</div>
+    <a href="{% url 'home' %}">← Back to Home</a>
+</div>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Time Management ⏰</h1>
+        <p>Focus on your goals. Make every minute count.</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="timer-card">
+            <h2>Focus Session</h2>
+            <p>Stay focused and achieve your study goals.</p>
+
+            <div class="timer" id="timer">25:00</div>
+
+            <div class="buttons">
+                <button class="start" onclick="startTimer()">Start</button>
+                <button class="pause" onclick="pauseTimer()">Pause</button>
+                <button class="reset" onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+
+        <div class="side-card">
+            <h3>Daily Study Goal</h3>
+
+            <div class="goal">
+                <p>Your daily target</p>
+                <h2>5 Hours</h2>
+            </div>
+
+            <p>Completed focus time</p>
+            <h2 id="completed">0 min</h2>
+
+            <div class="progress">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <p style="margin-top:15px;color:#858199">
+                Keep going! You can do it.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="session">
+        <h3>Today's Focus Sessions 📚</h3>
+
+        <div class="session-item">
+            <b>Focus Session</b>
+            <span>25 Minutes</span>
+        </div>
+
+        <div class="session-item">
+            <b>Take a short break</b>
+            <span>5 Minutes</span>
+        </div>
+
+        <div class="session-item">
+            <b>Next focus session</b>
+            <span>25 Minutes</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let totalSeconds = 25 * 60;
+let remainingSeconds = totalSeconds;
+let timerInterval = null;
+let completedSeconds = 0;
+
+function displayTimer() {
+    let minutes = Math.floor(remainingSeconds / 60);
+    let seconds = remainingSeconds % 60;
+
+    document.getElementById("timer").textContent =
+        String(minutes).padStart(2, '0') + ":" +
+        String(seconds).padStart(2, '0');
+}
+
+function startTimer() {
+    if (timerInterval !== null) return;
+
+    timerInterval = setInterval(function() {
+        if (remainingSeconds > 0) {
+            remainingSeconds--;
+            completedSeconds++;
+
+            displayTimer();
+            updateProgress();
+        } else {
+            pauseTimer();
+            alert("Great job! Your focus session is complete. Take a short break!");
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetTimer() {
+    pauseTimer();
+    remainingSeconds = totalSeconds;
+    displayTimer();
+}
+
+function updateProgress() {
+    let minutes = Math.floor(completedSeconds / 60);
+
+    document.getElementById("completed").textContent =
+        minutes + " min";
+
+    let percentage = Math.min(
+        (completedSeconds / (5 * 60 * 60)) * 100,
+        100
+    );
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+}
+
+displayTimer();
+</script>
+
+</body>
+</html>

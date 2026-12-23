@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyPath - Welcome</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(120deg, rgba(30,20,65,0.88), rgba(85,45,130,0.65)),
+        url("https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.content {
+    width: 100%;
+    max-width: 850px;
+    padding: 45px 25px;
+}
+
+.icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 75px);
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #f5c6ff;
+}
+
+.tagline {
+    font-size: clamp(16px, 3vw, 21px);
+    color: #f1eaff;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    min-width: 155px;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login {
+    background: white;
+    color: #7045a5;
+}
+
+.register {
+    background: #b77be8;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.footer {
+    margin-top: 55px;
+    color: #e6d9f5;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .content {
+        padding: 25px 10px;
+    }
+
+    .icon {
+        font-size: 50px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 85%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+
+    <div class="icon">📚</div>
+
+    <h1>Study<span>Path</span></h1>
+
+    <p class="tagline">
+        Plan Your Studies. Manage Your Time.<br>
+        Achieve Your Dreams.
+    </p>
+
+    <div class="buttons">
+        <a href="{% url 'register' %}" class="btn register">Register</a>
+        <a href="{% url 'login' %}" class="btn login">Login</a>
+    </div>
+
+    <div class="footer">
+        Your Learning Journey Starts Here ✨
+    </div>
+
+</div>
+
+</body>
+</html>

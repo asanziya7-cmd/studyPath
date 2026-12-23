@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Study Timetable</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f6ff;
+    color: #29234d;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #6550cf;
+}
+
+.day {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #6550cf15;
+}
+
+.day h2 {
+    color: #6550cf;
+    margin-bottom: 15px;
+}
+
+.session {
+    background: #f3f0ff;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.session h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.session p {
+    color: #777;
+    font-size: 13px;
+}
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 13px 25px;
+    background: #6550cf;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📅 Your Study Timetable</h1>
+
+    <p style="text-align:center;color:#777;">
+        Your personalized weekly study schedule
+    </p>
+
+    {% for day in weekly_timetable %}
+
+    <div class="day">
+
+        <h2>{{ day.day }}</h2>
+
+        {% for session in day.sessions %}
+
+        <div class="session">
+
+            <h3>📚 {{ session.subject }}</h3>
+
+            <p>
+                {{ session.start }} - {{ session.end }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endfor %}
+
+    <a href="{% url 'timetable' %}" class="back">
+        Create New Timetable
+    </a>
+
+</div>
+
+</body>
+</html>
